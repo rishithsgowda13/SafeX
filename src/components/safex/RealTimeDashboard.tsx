@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useLanguage } from '@/context/LanguageContext';
+import { useState, useEffect, type ReactNode } from 'react';
 import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -20,7 +19,6 @@ import {
   Loader2,
   AlertTriangle,
   CheckCircle2,
-  XCircle,
   Zap,
   Info,
   X,
@@ -32,12 +30,29 @@ import { scanUrl, explainScam, checkBreach } from '@/app/actions';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
+interface ScanResult {
+  score: number;
+  status: 'safe' | 'warning' | 'danger';
+  flags: string[];
+  engine: string;
+}
+
+interface BreachSource {
+  source: string;
+  details: string;
+}
+
+interface BreachResult {
+  found: boolean;
+  count: number;
+  sources: BreachSource[];
+}
+
 export default function RealTimeDashboard() {
-  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState('message');
   const [inputText, setInputText] = useState('');
   const [isScanning, setIsScanning] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<ScanResult | null>(null);
   const [isSimulatingCall, setIsSimulatingCall] = useState(false);
   const [simulationTimer, setSimulationTimer] = useState(0);
 
@@ -47,7 +62,7 @@ export default function RealTimeDashboard() {
   const [isSandboxOpen, setIsSandboxOpen] = useState(false);
   const [breachIdentifier, setBreachIdentifier] = useState('');
   const [isCheckingBreach, setIsCheckingBreach] = useState(false);
-  const [breachResult, setBreachResult] = useState<any>(null);
+  const [breachResult, setBreachResult] = useState<BreachResult | null>(null);
 
   const [toggles, setToggles] = useState({
     ai: true,
@@ -57,19 +72,16 @@ export default function RealTimeDashboard() {
   });
 
   // Tab Switching Logic: Clear text and results to prevent "demo bleed"
-  useEffect(() => {
+  const handleTabChange = (nextTab: string) => {
+    setActiveTab(nextTab);
     setInputText('');
     setResult(null);
-  }, [activeTab]);
+  };
 
   // Call Simulation Timer Logic
   useEffect(() => {
-    let interval: any;
-    if (isSimulatingCall) {
-      interval = setInterval(() => setSimulationTimer(prev => prev + 1), 1000);
-    } else {
-      setSimulationTimer(0);
-    }
+    if (!isSimulatingCall) return;
+    const interval = setInterval(() => setSimulationTimer(prev => prev + 1), 1000);
     return () => clearInterval(interval);
   }, [isSimulatingCall]);
 
@@ -93,7 +105,7 @@ export default function RealTimeDashboard() {
       body: [['Type', activeTab.toUpperCase()], ['Score', `${result.score}%`], ['Engine', result.engine]],
       headStyles: { fillColor: [0, 0, 0] }
     });
-    const finalY = (doc as any).lastAutoTable.finalY || 100;
+    const finalY = (doc as jsPDF & { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY || 100;
     doc.setFont('helvetica', 'bold');
     doc.text('OFFENDING PAYLOAD:', 15, finalY + 15);
     doc.setFont('helvetica', 'normal');
@@ -133,7 +145,7 @@ export default function RealTimeDashboard() {
     // Live API check for URL tab
     if (activeTab === 'url') {
       const liveResult = await scanUrl(inputText);
-      setResult(liveResult as any);
+      setResult(liveResult as ScanResult);
       setIsScanning(false);
       return;
     }
@@ -237,7 +249,7 @@ export default function RealTimeDashboard() {
             <h3 className="text-lg font-black text-white uppercase tracking-tight">Data Extraction Engine</h3>
           </div>
 
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full h-full flex flex-col">
+          <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full h-full flex flex-col">
             <TabsList className="bg-black/40 border border-white/10 p-1 rounded-xl h-11 w-full flex items-stretch mb-6">
               <TabTrigger value="url" icon={<Link2 className="w-3.5 h-3.5" />} label="URL" />
               <TabTrigger value="message" icon={<MessageSquareText className="w-3.5 h-3.5" />} label="SMS" />
@@ -304,7 +316,7 @@ export default function RealTimeDashboard() {
                 />
                 <div className="flex gap-4">
                   <ScanButton isScanning={isScanning} onClick={handleScan} label="Analyze Audio" disabled={!inputText} className="flex-1" />
-                  <Button onClick={() => setIsSimulatingCall(true)} className="h-12 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black uppercase text-xs px-6">
+                  <Button onClick={() => { setSimulationTimer(0); setIsSimulatingCall(true); }} className="h-12 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black uppercase text-xs px-6">
                     <Smartphone className="w-4 h-4 mr-2" /> Live Call
                   </Button>
                 </div>
@@ -351,7 +363,7 @@ export default function RealTimeDashboard() {
                             <Shield className="w-4 h-4" /> LEAK DETECTED: {breachResult.count} SOURCES
                           </div>
                           <div className="space-y-2">
-                             {breachResult.sources.map((s: any, i: number) => (
+                             {breachResult.sources.map((s: BreachSource, i: number) => (
                                <div key={i} className="text-[10px] bg-black/40 p-2 rounded border border-white/5">
                                  <span className="text-red-400 font-black">{s.source}</span>
                                  <p className="text-white/40 mt-1">Exposed: {s.details}</p>
@@ -435,7 +447,7 @@ export default function RealTimeDashboard() {
                          <Cpu className="w-3 h-3 text-[#00FF9D]" />
                          <span className="text-[8px] font-black uppercase text-[#00FF9D] tracking-widest">Safex AI Insight</span>
                        </div>
-                       <p className="text-[10px] text-white/60 leading-relaxed italic">"{explanation}"</p>
+                       <p className="text-[10px] text-white/60 leading-relaxed italic">&ldquo;{explanation}&rdquo;</p>
                     </motion.div>
                   ) : result.status === 'danger' && (
                     <Button 
@@ -489,7 +501,7 @@ export default function RealTimeDashboard() {
               </div>
 
               <div className="bg-red-500/10 border border-red-500/30 rounded-2xl p-4 text-center">
-                 <p className="text-white font-medium text-xs">"Scam detected as per our active database. Block immediately."</p>
+                 <p className="text-white font-medium text-xs">&ldquo;Scam detected as per our active database. Block immediately.&rdquo;</p>
               </div>
 
               <div className="text-white/20 font-mono text-3xl tabular-nums">
@@ -565,7 +577,13 @@ export default function RealTimeDashboard() {
 }
 
 // SHARED MINI-COMPONENTS
-function ToggleCard({ icon, title, desc, checked, onCheckedChange }: any) {
+function ToggleCard({ icon, title, desc, checked, onCheckedChange }: {
+  icon: ReactNode;
+  title: string;
+  desc: string;
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+}) {
   return (
     <Card className={`glass border border-white/5 hover:border-white/10 flex-shrink-0 transition-all ${checked ? 'bg-[#00FF9D]/5 border-[#00FF9D]/20 shadow-[0_0_20px_rgba(0,255,157,0.05)]' : ''}`}>
       <CardContent className="p-3 pr-4 flex items-center justify-between gap-3">
@@ -586,7 +604,7 @@ function ToggleCard({ icon, title, desc, checked, onCheckedChange }: any) {
   );
 }
 
-function TabTrigger({ value, icon, label }: any) {
+function TabTrigger({ value, icon, label }: { value: string; icon: ReactNode; label: string }) {
   return (
     <TabsTrigger value={value} className="flex-1 rounded-lg h-full data-[state=active]:bg-[#00FF9D]/10 data-[state=active]:text-[#00FF9D] gap-2 text-[10px] font-black uppercase tracking-wider transition-all">
       {icon} <span className="hidden sm:inline">{label}</span>
@@ -594,7 +612,12 @@ function TabTrigger({ value, icon, label }: any) {
   );
 }
 
-function TextEntry({ label, value, onChange, placeholder }: any) {
+function TextEntry({ label, value, onChange, placeholder }: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+}) {
   return (
     <div className="space-y-3 w-full">
       <p className="text-[10px] font-black text-[#00FF9D]/80 uppercase tracking-widest">{label}</p>
@@ -608,7 +631,12 @@ function TextEntry({ label, value, onChange, placeholder }: any) {
   );
 }
 
-function EntryField({ label, value, onChange, placeholder }: any) {
+function EntryField({ label, value, onChange, placeholder }: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+}) {
   return (
     <div className="space-y-3 w-full">
       <p className="text-[10px] font-black text-[#00FF9D]/80 uppercase tracking-widest">{label}</p>
@@ -623,12 +651,15 @@ function EntryField({ label, value, onChange, placeholder }: any) {
   );
 }
 
-function QuickDemos({ items, onSelect }: any) {
+function QuickDemos({ items, onSelect }: {
+  items: { label: string; text: string }[];
+  onSelect: (text: string) => void;
+}) {
   return (
     <div className="space-y-3">
       <p className="text-[9px] font-bold text-white/20 uppercase tracking-widest">Live Test Library:</p>
       <div className="flex flex-wrap gap-2">
-        {items.map((item: any) => (
+        {items.map((item) => (
           <Button key={item.label} variant="outline" size="sm" onClick={() => onSelect(item.text)} className="rounded-lg h-7 bg-white/5 border-white/5 hover:bg-[#00FF9D]/10 hover:border-[#00FF9D]/20 text-white/50 text-[9px] font-black uppercase tracking-widest px-3">
             {item.label}
           </Button>
@@ -638,7 +669,13 @@ function QuickDemos({ items, onSelect }: any) {
   );
 }
 
-function ScanButton({ isScanning, onClick, label, disabled, className = "" }: any) {
+function ScanButton({ isScanning, onClick, label, disabled, className = "" }: {
+  isScanning: boolean;
+  onClick: () => void;
+  label: string;
+  disabled?: boolean;
+  className?: string;
+}) {
   return (
     <Button 
       onClick={onClick}

@@ -11,7 +11,7 @@ export async function scanUrl(url: string) {
     let searchUrl = url;
     try {
       searchUrl = new URL(url).hostname;
-    } catch (e) {
+    } catch {
       // ignore parsing error, use raw string
     }
 
@@ -22,7 +22,7 @@ export async function scanUrl(url: string) {
     
     // ABUSE IPDB Threat Intel API
     const threatKey = process.env.ABUSEIPDB_API_KEY || '';
-    let abuseFlags: string[] = [];
+    const abuseFlags: string[] = [];
     let isMaliciousIp = false;
     let threatScore = 0;
     try {
@@ -47,7 +47,7 @@ export async function scanUrl(url: string) {
     }
     
     // URLhaus Malware URL API
-    let urlhausFlags: string[] = [];
+    const urlhausFlags: string[] = [];
     let isUrlhausMalicious = false;
     try {
       const formBody = new URLSearchParams();

@@ -2,7 +2,7 @@
 
 import { useLanguage } from '@/context/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Link2, PhoneIncoming, MessageSquareText, Wallet2, Shield, AlertTriangle } from 'lucide-react';
+import { Link2, PhoneIncoming, MessageSquareText, Wallet2, Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const pillarData = [
@@ -68,7 +68,7 @@ export default function ProtectionSuite() {
               </div>
               <h4 className="text-2xl font-black mb-4 text-white uppercase tracking-tight">UPI GUARD PRO</h4>
               <p className="text-white/40 text-sm leading-relaxed mb-6">
-                Most scams in India occur via lookalike UPI IDs (e.g., verifying 'sbi.support@ybl' against the real 'sbi@ybl'). 
+                Most scams in India occur via lookalike UPI IDs (e.g., verifying &apos;sbi.support@ybl&apos; against the real &apos;sbi@ybl&apos;). 
                 Our heuristic engine maps these IDs in real-time.
               </p>
               <div className="flex gap-4">
@@ -92,7 +92,7 @@ export default function ProtectionSuite() {
                 <span className="ml-2 text-white/40 uppercase">UPI-GUARD-HEURISTICS.LOG</span>
               </div>
               <p className="text-white/60 mb-2">[INFO] Checking: paytm.support@ybl</p>
-              <p className="text-yellow-400 mb-2">[WARNING] Match detected: Lookalike domain 'support' added to 'paytm'.</p>
+              <p className="text-yellow-400 mb-2">[WARNING] Match detected: Lookalike domain &apos;support&apos; added to &apos;paytm&apos;.</p>
               <p className="text-white/60 mb-2">[INFO] Flag: suspicious_prefix_match=85%</p>
               <p className="text-[#FF3B3B] mb-2">[DANGER] Result: FRAUD_DETECTED</p>
               <p className="text-white/60 animate-pulse">_</p>

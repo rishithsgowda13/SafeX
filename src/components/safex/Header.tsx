@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Shield, ShieldCheck, Award, AlertTriangle, LogOut } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
 
 export default function Header({ onSOSClick, onLogout }: { onSOSClick?: () => void; onLogout?: () => void }) {
   const { language, setLanguage, t } = useLanguage();

@@ -1,15 +1,9 @@
 'use client';
 
 import { useLanguage } from '@/context/LanguageContext';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { motion } from 'framer-motion';
 import { CheckCircle2, AlertTriangle, Layers, TestTube2, MessageCircleQuestion, HelpCircle, UserCheck } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
 const timelineData = [
   { step: '01', title: 'Empathize', icon: <UserCheck className="w-4 h-4" />, desc: 'Understanding the trauma of the 11.28 lakh cybercrime victims in India.' },

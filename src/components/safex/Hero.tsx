@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Search, Loader2, ShieldAlert, ShieldCheck, ShieldX } from 'lucide-react';
+import { Loader2, ShieldAlert, ShieldCheck, ShieldX } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -52,7 +52,7 @@ export default function Hero() {
           <span className="text-[#00FF9D] drop-shadow-[0_0_20px_rgba(0,255,157,0.2)]">DIGITAL HORIZON</span>
         </h2>
         <p className="text-white/60 max-w-2xl mx-auto mb-16 text-lg md:text-xl leading-relaxed font-medium italic">
-          "The frontline defense against advanced phishing, UPI fraud, and cyber threats."
+          &ldquo;The frontline defense against advanced phishing, UPI fraud, and cyber threats.&rdquo;
         </p>
       </motion.div>
 

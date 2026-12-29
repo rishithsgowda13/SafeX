@@ -21,7 +21,7 @@ import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 
 export default function EmergencySOS({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const [step, setStep] = useState(1);
   const [actionsCompleted, setActionsCompleted] = useState<{ [key: string]: boolean }>({});
   const [uploadState, setUploadState] = useState<'idle' | 'uploading' | 'complete'>('idle');
@@ -205,7 +205,7 @@ export default function EmergencySOS({ isOpen, onClose }: { isOpen: boolean, onC
                       <div>
                         <h4 className="text-amber-500 font-black uppercase tracking-widest text-[10px] mb-2">Did you know?</h4>
                         <p className="text-amber-500/60 text-xs font-medium leading-relaxed uppercase italic font-bold">
-                          The "Golden Hour" is the first 2 hours of a cyber transaction. Calling 1930 immediately gives local police the power to freeze the money in the scammer's bank account before they withdraw it.
+                          The &ldquo;Golden Hour&rdquo; is the first 2 hours of a cyber transaction. Calling 1930 immediately gives local police the power to freeze the money in the scammer&apos;s bank account before they withdraw it.
                         </p>
                       </div>
                     </div>

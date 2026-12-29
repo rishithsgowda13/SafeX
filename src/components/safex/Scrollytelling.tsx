@@ -1,27 +1,20 @@
 'use client';
 
 import { useLanguage } from '@/context/LanguageContext';
-import { motion, useScroll, useTransform, useInView, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { useRef, useState, useEffect, forwardRef } from 'react';
 import { 
   Shield, 
   Globe, 
   Zap, 
   Cpu, 
-  Rocket, 
   Activity, 
   Lock, 
   Search,
   AlertTriangle,
-  Code,
   Terminal as TerminalIcon,
-  Brain,
   ShieldCheck,
   Smartphone,
-  ChevronRight,
-  Monitor,
-  Database,
-  Eye,
   Radar
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -47,7 +40,7 @@ const SlideIn = ({ children, direction = 'right', delay = 0, className = "" }: {
       transition: { 
         duration: 0.8, 
         delay, 
-        ease: [0.16, 1, 0.3, 1] as any 
+        ease: [0.16, 1, 0.3, 1] as const 
       }
     }
   };
@@ -143,19 +136,13 @@ export default function Scrollytelling({ onComplete }: { onComplete: () => void 
   const featuresRef = useRef<HTMLElement>(null);
   const trainingRef = useRef<HTMLElement>(null);
   const impactRef = useRef<HTMLElement>(null);
-  
-  const scrollTo = (ref: React.RefObject<HTMLElement | null>) => {
-    ref.current?.scrollIntoView({ behavior: 'smooth' });
-  };
 
-  
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"]
   });
 
   const progressBar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-  const scannerY = useTransform(scrollYProgress, [0.6, 0.8], ["-10%", "110%"]);
 
   // Parallax effects for background
   const bgY1 = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
@@ -365,7 +352,7 @@ export default function Scrollytelling({ onComplete }: { onComplete: () => void 
                           <div className="p-6 bg-black/60 rounded-lg border border-white/5 space-y-4">
                              <p className="text-white/40 flex gap-4"><span className="text-purple-500">01</span> &gt; INITIALIZING_TRIE_WALK...</p>
                              <div className="pl-8 space-y-1">
-                                <p className="text-white/60">&gt; SEARCH( "urnzn.in" )</p>
+                                <p className="text-white/60">&gt; SEARCH( &ldquo;urnzn.in&rdquo; )</p>
                                 <p className="text-purple-400/80">&gt; DISTANCE: 0.88 (LEVENSHTEIN)</p>
                                 <p className="text-red-500 font-bold">&gt; MATCH FOUND: amazon.in</p>
                              </div>

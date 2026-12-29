@@ -2,9 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Header from '@/components/safex/Header';
-import Hero from '@/components/safex/Hero';
 import RealTimeDashboard from '@/components/safex/RealTimeDashboard';
-import Methodology from '@/components/safex/Methodology';
 import ProtectionSuite from '@/components/safex/ProtectionSuite';
 import ScamAwarenessModule from '@/components/safex/ScamAwarenessModule';
 import ImpactDashboard from '@/components/safex/ImpactDashboard';
@@ -12,11 +10,9 @@ import AuthWall from '@/components/safex/AuthWall';
 import Scrollytelling from '@/components/safex/Scrollytelling';
 import EmergencySOS from '@/components/safex/EmergencySOS';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useLanguage } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabaseClient';
 
 export default function Home() {
-  const { t } = useLanguage();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [showStory, setShowStory] = useState(true);
   const [isSOSOpen, setIsSOSOpen] = useState(false);

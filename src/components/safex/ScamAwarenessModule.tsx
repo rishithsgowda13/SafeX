@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { 
   ShieldAlert, 
@@ -17,8 +17,7 @@ import {
   Search,
   Wallet2,
   User,
-  Zap,
-  Info
+  Zap
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -283,7 +282,7 @@ export default function ScamAwarenessModule() {
 
                     <div className="bg-black/40 rounded-3xl p-8 border border-white/5 mb-8">
                        <p className="text-xl md:text-2xl text-white font-medium leading-relaxed italic">
-                         "{scenario.content}"
+                         &ldquo;{scenario.content}&rdquo;
                        </p>
                     </div>
 
@@ -329,8 +328,8 @@ export default function ScamAwarenessModule() {
                            </div>
                            
                            <p className="text-white/60 text-base mb-8 leading-relaxed max-w-md font-medium">
-                             Safex is more than a tool—it's a mission to protect the socio-economic well-being of Indian families. 
-                             By preventing just one scam, we protect a student's fee, a family's savings, and their peace of mind.
+                             Safex is more than a tool—it&apos;s a mission to protect the socio-economic well-being of Indian families. 
+                             By preventing just one scam, we protect a student&apos;s fee, a family&apos;s savings, and their peace of mind.
                            </p>
                            
                            <div className="flex flex-wrap gap-3 mb-8">
