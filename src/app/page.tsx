@@ -1,0 +1,114 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Header from '@/components/safex/Header';
+import Hero from '@/components/safex/Hero';
+import RealTimeDashboard from '@/components/safex/RealTimeDashboard';
+import Methodology from '@/components/safex/Methodology';
+import ProtectionSuite from '@/components/safex/ProtectionSuite';
+import ScamAwarenessModule from '@/components/safex/ScamAwarenessModule';
+import ImpactDashboard from '@/components/safex/ImpactDashboard';
+import AuthWall from '@/components/safex/AuthWall';
+import Scrollytelling from '@/components/safex/Scrollytelling';
+import EmergencySOS from '@/components/safex/EmergencySOS';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useLanguage } from '@/context/LanguageContext';
+import { supabase } from '@/lib/supabaseClient';
+
+export default function Home() {
+  const { t } = useLanguage();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [showStory, setShowStory] = useState(true);
+  const [isSOSOpen, setIsSOSOpen] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setIsAuthenticated(!!data.session);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => setIsAuthenticated(!!session)
+    );
+    return () => subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!showStory && isAuthenticated) {
+      window.scrollTo(0, 0);
+    }
+  }, [showStory, isAuthenticated]);
+
+  return (
+    <AnimatePresence mode="wait">
+      {!isAuthenticated ? (
+        <AuthWall key="auth" onLogin={() => setIsAuthenticated(true)} />
+      ) : (
+        <motion.main
+          key="app"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="min-h-screen relative overflow-x-hidden selection:bg-[#00FF9D]/30 selection:text-white flex flex-col"
+        >
+          <AnimatePresence mode="wait">
+            {showStory ? (
+              <motion.div
+                key="story"
+                exit={{ opacity: 0, scale: 1.1, filter: "blur(20px)" }}
+                transition={{ duration: 1, ease: "easeInOut" }}
+              >
+                <Scrollytelling onComplete={() => setShowStory(false)} />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="dashboard"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8 }}
+              >
+                {/* Background Ambience */}
+                <div className="fixed top-0 left-0 right-0 h-[500px] bg-[#00FF9D] opacity-[0.03] blur-[100px] -z-10" />
+                <div className="fixed inset-0 bg-[#030303] -z-20" />
+
+                <Header
+                  onSOSClick={() => setIsSOSOpen(true)}
+                  onLogout={() => supabase.auth.signOut()}
+                />
+
+                <div className="flex-1 flex overflow-hidden">
+                  <RealTimeDashboard />
+                </div>
+
+                <div className="container mx-auto px-4 mt-20">
+                  <ProtectionSuite />
+                  <ScamAwarenessModule />
+                  <ImpactDashboard />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Emergency SOS Overlay */}
+          <EmergencySOS isOpen={isSOSOpen} onClose={() => setIsSOSOpen(false)} />
+
+      {/* Footer / Copyright */}
+      <footer className="py-16 border-t border-white/5 bg-black/40 backdrop-blur-md relative overflow-hidden">
+        <div className="container mx-auto px-4 text-center">
+          <div className="text-white/40 text-xs uppercase tracking-[0.3em] font-bold flex items-center justify-center gap-6 mb-8">
+            <span>Privacy First</span>
+            <div className="w-1.5 h-1.5 rounded-full bg-[#00FF9D]/40" />
+            <span>Zero-Knowledge Architecture</span>
+            <div className="w-1.5 h-1.5 rounded-full bg-[#00FF9D]/40" />
+            <span>VVCE Mysuru</span>
+          </div>
+          <p className="text-white/60 text-sm md:text-base font-medium leading-relaxed">
+            Protecting digital citizens with zero-trust heuristics.
+            <br />
+            Developed by <span className="text-[#00FF9D] font-black uppercase tracking-tight">TECH NEXUS</span> | VVCE Mysuru
+          </p>
+        </div>
+      </footer>
+    </motion.main>
+      )}
+    </AnimatePresence>
+  );
+}
