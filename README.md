@@ -2,11 +2,9 @@
 
 <img src="./public/hero_shield.png" alt="SafeX Cyber Defense Shield" width="96" />
 
-# 🛡️ SafeX
+# SafeX
 
-**One-second warning against digital fraud**
-
-SafeX is a full-stack cybersecurity web application built to protect users from phishing URLs, fraudulent SMS/calls, and lookalike UPI scams. It combines client-side Privacy-by-Design heuristics with live server-side threat intelligence and instant forensic reporting.
+SafeX checks suspicious URLs, phone call transcripts, SMS text, and UPI IDs for common fraud indicators. It runs keyword heuristics in the browser for text, calls, and payment IDs, and queries urlscan.io, AbuseIPDB, and URLhaus through Next.js Server Actions for URLs.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.2.1-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -16,32 +14,26 @@ SafeX is a full-stack cybersecurity web application built to protect users from 
 
 </div>
 
----
-
 ## Problem & Solution
 
-**The Problem:** Digital fraud in India—spanning phishing links, fake KYC alerts, OTP harvesting calls, and lookalike UPI handles—exploits artificial urgency before victims have time to verify the source.
+**The Problem:** Phishing links, fake KYC alerts, OTP calls, and lookalike UPI handles rely on urgency so users click or pay before verifying the source.
 
-**The Solution:** SafeX provides a **One-Second Warning** layer before a user clicks or pays:
-- **Privacy-by-Design Heuristics:** SMS, voice transcripts, and UPI IDs are evaluated locally in the browser against social-engineering and urgency markers without persisting user payloads.
-- **Live Threat Intelligence:** Suspicious URLs are checked server-side via Next.js Server Actions (`urlscan.io`, `AbuseIPDB`, and `URLhaus`) so API keys never reach the client.
-
----
+**The Solution:** SafeX checks inputs before the user acts:
+- **Browser Heuristics:** SMS text, call transcripts, and UPI IDs are scanned locally in the browser against urgency and social-engineering keyword lists without storing payloads.
+- **Server-Side URL Checks:** URLs are checked in Next.js Server Actions against `urlscan.io`, `AbuseIPDB`, and `URLhaus` so API keys stay on the server.
 
 ## Key Features
 
-- **Supabase Auth Gate (`AuthWall`):** Email/password sign-in and sign-up flow with session management and sign-out in `Header`.
-- **Interactive Scrollytelling:** Motion-driven onboarding experience (`Scrollytelling`) explaining the threat landscape before entering the dashboard.
-- **Multi-Vector Real-Time Dashboard (`RealTimeDashboard`):**
-  - **URL Scanner:** Server-side checks against **urlscan.io**, **AbuseIPDB** (DNS-resolved IPv4), and **URLhaus**, with a local heuristic fallback and Safe Sandbox preview.
-  - **SMS, Voice & UPI Analyzers:** Client-side keyword and pattern detection for phishing, OTP/PIN scams, and lookalike UPI IDs, complete with quick demo scenarios and a live scam-call simulation overlay.
-  - **Simulated Breach Checker:** Email/phone lookup against a simulated breach dataset (`checkBreach`).
-  - **Forensic Explanation & PDF Export:** Rule-based scam breakdown (`explainScam`) and downloadable PDF incident reports (`jspdf` + `jspdf-autotable`).
-- **Emergency SOS Mode (`EmergencySOS`):** Guided cyber-fraud response checklist highlighting India's **1930** Golden Hour helpline.
-- **Awareness & Impact Modules:** Interactive scam-detection quiz (`ScamAwarenessModule`), 4-pillar overview (`ProtectionSuite`), and SDG impact metrics (`ImpactDashboard`).
-- **Bilingual UI (`EN` / `KN`):** Instant switching between English and Kannada via `LanguageContext`.
-
----
+- **Supabase Auth Gate (`AuthWall`):** Email and password sign-in/sign-up with session tracking and sign-out in `Header`.
+- **Scrollytelling Intro (`Scrollytelling`):** Scroll-based walkthrough shown before the dashboard.
+- **Real-Time Dashboard (`RealTimeDashboard`):**
+  - **URL Scanner:** Server-side checks against `urlscan.io`, `AbuseIPDB` (DNS-resolved IPv4), and `URLhaus`, with a local keyword/IP fallback and a Safe Sandbox modal.
+  - **SMS, Voice & UPI Checks:** Client-side keyword heuristics for phishing, OTP/PIN requests, and lookalike UPI IDs, with quick demo inputs and a live call simulation overlay.
+  - **Simulated Breach Check (`checkBreach`):** Email and phone lookup against a simulated breach dataset.
+  - **Rule-Based Explainer & PDF Export:** Pattern explanation (`explainScam`) and downloadable PDF incident reports (`jspdf` and `jspdf-autotable`).
+- **Emergency SOS Checklist (`EmergencySOS`):** Step-by-step response checklist featuring India's 1930 cybercrime helpline.
+- **Awareness & Impact Modules:** Scam-detection quiz (`ScamAwarenessModule`), 4-pillar summary (`ProtectionSuite`), and SDG metrics (`ImpactDashboard`).
+- **Bilingual UI (`EN` / `KN`):** Toggle between English and Kannada via `LanguageContext`.
 
 ## System Architecture
 
@@ -59,15 +51,13 @@ flowchart LR
     G --> J[Emergency SOS 1930]
 ```
 
----
-
 ## Project Structure
 
 ```text
 SafeX/
 ├── docs/
 │   └── API_GUIDE.md                  # Threat intelligence & Supabase setup guide
-├── public/                           # Static assets (favicon, shield, persona)
+├── public/                           # Static assets (hero_shield.png)
 ├── src/
 │   ├── app/
 │   │   ├── actions.ts                # Server Actions: scanUrl, explainScam, checkBreach
@@ -84,8 +74,6 @@ SafeX/
 ├── next.config.ts
 └── package.json
 ```
-
----
 
 ## Getting Started
 
@@ -117,5 +105,3 @@ SafeX/
    npm run dev
    ```
    Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
