@@ -65,7 +65,7 @@ flowchart LR
 
 ```text
 SafeX/
-├── DOCS/
+├── docs/
 │   └── API_GUIDE.md                  # Threat intelligence & Supabase setup guide
 ├── public/                           # Static assets (favicon, shield, persona)
 ├── src/
@@ -110,7 +110,7 @@ SafeX/
    ```bash
    cp .env.example .env.local
    ```
-   Add your `URLSCAN_API_KEY`, `ABUSEIPDB_API_KEY`, and `URLHAUS_API_KEY` in `.env.local` (see [DOCS/API_GUIDE.md](./DOCS/API_GUIDE.md)). `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are optional if overriding the default Supabase project.
+   Add your `URLSCAN_API_KEY`, `ABUSEIPDB_API_KEY`, and `URLHAUS_API_KEY` in `.env.local` (see [docs/API_GUIDE.md](./docs/API_GUIDE.md)). `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are optional if overriding the default Supabase project.
 
 4. **Start the development server**
    ```bash

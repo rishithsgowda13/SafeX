@@ -42,3 +42,8 @@ next-env.d.ts
 .project
 .settings/
 .classpath
+
+# OS & temp files
+Thumbs.db
+*.tmp
+*.bak
