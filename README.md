@@ -119,7 +119,3 @@ SafeX/
    Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
-
-## Screenshots / Demo
-
-<!-- TODO: Add screenshots or 5-second demo GIF in ./assets/ -->
